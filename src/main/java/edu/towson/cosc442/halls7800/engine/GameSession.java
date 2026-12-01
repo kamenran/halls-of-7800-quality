@@ -135,10 +135,11 @@ public class GameSession {
             return CommandResult.rejected("The run is over.");
         }
         CommandResult result;
+        // An attempted action while stunned still consumes and must replay a turn.
+        recording.add(command.encode());
         if (player.effects().has(EffectType.STUNNED)) {
             result = CommandResult.acted(player.actionCost(), "You are stunned and cannot act!");
         } else {
-            recording.add(command.encode());
             result = command.execute(this);
         }
         if (result.message() != null) {
