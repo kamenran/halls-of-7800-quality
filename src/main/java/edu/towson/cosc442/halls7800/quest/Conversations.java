@@ -308,8 +308,10 @@ public final class Conversations {
                 ? " A black-and-gold tiger cub tumbles out from behind the statue and falls in at your heels. "
                         + "Doc has joined you!"
                 : "";
+        String easterEgg = "Segfault".equalsIgnoreCase(player.name())
+                ? " The statue whispers, \"Core dumped? Try a nap.\"" : "";
         return "You rub the black-and-gold tiger statue's nose for luck. A warm roar echoes through the Atrium. "
-                + "Go Tigers! You feel ready for anything." + cub;
+                + "Go Tigers! You feel ready for anything." + cub + easterEgg;
     }
 
     // ----- helpers -----
