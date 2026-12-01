@@ -35,7 +35,8 @@ public final class Examiner {
             return "You haven't seen that spot.";
         }
         if (!floor.isVisible(p)) {
-            return "You remember " + withArticle(floor.terrainAt(p).appearance().description()) + " there.";
+            return "You remember " + withArticle(floor.terrainAt(p).appearance().description()) + " there."
+                    + session.contents().shrineAltars().describe(session, p);
         }
         List<String> parts = new ArrayList<>();
         Player player = session.player();
@@ -71,7 +72,8 @@ public final class Examiner {
             }
             parts.add("On the floor: " + String.join(", ", names) + ".");
         }
-        parts.add("Terrain: " + floor.terrainAt(p).appearance().description() + ".");
+        parts.add("Terrain: " + floor.terrainAt(p).appearance().description() + "."
+                + session.contents().shrineAltars().describe(session, p));
         return String.join(" ", parts);
     }
 

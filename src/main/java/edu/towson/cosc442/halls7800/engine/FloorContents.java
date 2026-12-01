@@ -23,6 +23,11 @@ public class FloorContents {
     private final Map<Position, Trap> traps = new LinkedHashMap<>();
     private final List<Npc> npcs = new ArrayList<>();
     private final Map<Position, Integer> fires = new LinkedHashMap<>();
+    private final ShrineAltars shrineAltars = new ShrineAltars();
+
+    ShrineAltars shrineAltars() {
+        return shrineAltars;
+    }
 
     /** @return the monsters, in the order they were added */
     public List<Monster> monsters() {

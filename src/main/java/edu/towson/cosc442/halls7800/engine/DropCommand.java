@@ -37,7 +37,8 @@ public record DropCommand(int slot) implements Command {
         }
         String description = session.describe(item);
         player.inventory().remove(item, item.quantity());
+        String shrineEffect = session.contents().shrineAltars().onDrop(session, player.position(), item);
         session.placeItem(player.position(), item);
-        return CommandResult.acted(player.actionCost(), "You drop " + description + ".");
+        return CommandResult.acted(player.actionCost(), "You drop " + description + "." + shrineEffect);
     }
 }
