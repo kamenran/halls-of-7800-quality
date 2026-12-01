@@ -56,4 +56,4 @@ java -cp target/classes quality/GenerationFingerprint.java > generation.csv
 
 On the starter tag, replace the profile flag with `-DtargetClasses=edu.towson.cosc442.halls7800.combat.CombatResolver,edu.towson.cosc442.halls7800.item.Inventory -DoutputFormats=XML,HTML`. Run the same fingerprint source against both `target/classes` directories. For the starter regression experiment, build an isolated checkout of the starter tag after copying the final `src/test/java` tree into it.
 
-The repository contains local work-item IDs and verification evidence. GitHub Issues and a hosted Actions run are pending public repository publication.
+The [published Issues](https://github.com/kamenran/halls-of-7800-quality/issues?q=is%3Aissue) trace the local work-item IDs to their commits and verification evidence. The [Quality workflow](https://github.com/kamenran/halls-of-7800-quality/actions) shows the hosted test and mutation runs.
