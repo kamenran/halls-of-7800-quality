@@ -109,3 +109,11 @@ across runs and can be viewed from the title screen.
 - If a fight is going badly, retreat up the stairs, rest, and come back.
 - Keep a potion of healing for emergencies, and carry food.
 - Read the descriptions of monsters with Examine (L) before you charge in.
+
+
+## Shrine altars
+
+Shrine altars on floors 1–9 have three charges each. Drop an unknown weapon, armor, potion, or
+scroll on the altar to identify it for one charge. Drop equipment with a known curse to lift
+the curse for two charges. Look at the altar to see its remaining charges. The Atrium and
+Sanctum altars are decorative.

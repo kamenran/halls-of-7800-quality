@@ -13,3 +13,7 @@
 | Q9 | Low | Easter egg. Give the tiger statue a special line for the name `Segfault`. | Check the dialogue and ordinary blessing behavior under matching and ordinary names. |
 
 Use these IDs in commit messages. See [reassessment](REASSESSMENT.md) for measured results and residual risks.
+
+## Verification status
+
+All nine local work items have implementation and verification evidence in the history and the [reassessment](REASSESSMENT.md). The table provides titles, scope and acceptance checks for the corresponding GitHub Issues once the repository is published.

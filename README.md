@@ -32,23 +32,25 @@ macOS / Linux:
 
 Windows: use `mvnw.cmd` instead of `./mvnw` (in PowerShell, `.\mvnw.cmd`).
 
-The build also declares these plugins:
+For the quality workflow, run the Java 17 build and focused mutation checks:
 
 ```bash
-./mvnw test                                       # also writes a JaCoCo report to target/site/jacoco/
-./mvnw org.pitest:pitest-maven:mutationCoverage   # PIT; report in target/pit-reports/
-./mvnw compile spotbugs:spotbugs spotbugs:gui     # SpotBugs
+./mvnw -B clean verify
+./mvnw -B -Pquality-mutation test-compile org.pitest:pitest-maven:mutationCoverage
 ```
 
-A GitHub Actions workflow in `.github/workflows/quality.yml` builds the project and runs the tests on
-every push and pull request.
+The GitHub Actions workflow runs verification and focused mutation analysis on pushes and pull
+requests. It uploads the Surefire, JaCoCo, and PIT reports. See the [starter baseline](quality/BASELINE.md),
+[work items](quality/WORK_ITEMS.md), and [final reassessment](quality/REASSESSMENT.md) for results
+and reproduction instructions.
 
 The first run takes a minute or two while dependencies download.
 
 ## Seeds, saves and replays
 
 Every run is generated from a **seed**, shown in the side panel and on the end-of-run screen. The
-same seed, difficulty and actions always produce exactly the same game.
+same seed, difficulty and actions produce the same game on the same rules version. The starter
+could omit actions that consumed a turn while stunned, so affected records may replay differently.
 
 The game keeps its files in `~/.halls7800` (on Windows, `C:\Users\<you>\.halls7800`):
 

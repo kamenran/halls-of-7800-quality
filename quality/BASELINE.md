@@ -1,11 +1,11 @@
 # Starter quality assessment
 
-The `starter-baseline` tag identifies the unmodified source. Maven Wrapper 3.9.16 compiled for Java 17 and ran the inherited suite on OpenJDK 27. All 14 tests passed. The same commands and report counters will be used for reassessment.
+The `starter-baseline` tag identifies the unmodified source. Maven Wrapper 3.9.16 and Temurin 17.0.21.1 ran the starter build. All 14 tests passed. The same commands and report counters will be used for reassessment.
 
 | JaCoCo scope | Lines covered | Branches covered |
 |---|---:|---:|
-| Whole application | 1,846 / 6,056 | 665 / 3,228 |
-| Engine | 380 / 1,240 | 121 / 716 |
+| Whole application | 1,847 / 6,056 | 665 / 3,228 |
+| Engine | 381 / 1,240 | 121 / 716 |
 | Persistence | 47 / 236 | 13 / 92 |
 | Quests and shop | 51 / 286 | 10 / 133 |
 | Combat | 31 / 99 | 15 / 106 |
@@ -21,3 +21,5 @@ The inherited tests cover several isolated engine, generation, effect and invent
 4. Verify Shrine Altars through the regular command path and make replay and coverage checks repeatable in CI.
 
 Reproduce with `./mvnw -B clean test`. The XML report is in [evidence](evidence/starter-jacoco.xml). See [work items](WORK_ITEMS.md) for reproduction and acceptance criteria.
+
+Focused PIT for `CombatResolver` and `Inventory` killed 37 of 87 generated mutations. An additional 28 lacked coverage and 22 survived. The focused [mutation XML](evidence/starter-mutations.xml) captures the original sample.
