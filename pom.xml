@@ -114,4 +114,13 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>quality-mutation</id>
+            <properties>
+                <targetClasses>edu.towson.cosc442.halls7800.combat.CombatResolver,edu.towson.cosc442.halls7800.item.Inventory</targetClasses>
+                <outputFormats>XML,HTML</outputFormats>
+            </properties>
+        </profile>
+    </profiles>
 </project>
