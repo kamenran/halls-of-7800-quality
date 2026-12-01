@@ -1,14 +1,18 @@
 package edu.towson.cosc442.halls7800.combat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import edu.towson.cosc442.halls7800.effect.EffectType;
 import edu.towson.cosc442.halls7800.entity.Monster;
 import edu.towson.cosc442.halls7800.entity.MonsterType;
 import edu.towson.cosc442.halls7800.entity.Player;
 import edu.towson.cosc442.halls7800.util.ScriptedRng;
 import edu.towson.cosc442.halls7800.world.Position;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class CombatResolverTest {
 
@@ -25,5 +29,27 @@ class CombatResolverTest {
         assertTrue(result.hit());
         assertEquals(3, result.damage());
         assertEquals(MonsterType.OFF_BY_ONE_GOBLIN.maxHp() - 3, goblin.hp());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"5, 0", "3, 1"})
+    void onlyDamageThatPassesTheShieldCanInflictPoison(int shield, int expectedDamage) {
+        var bite = new AttackProfile(10, 4, 4, DamageType.PHYSICAL, 0,
+                EffectType.POISONED, 100, 4, 2, "bite");
+        player.applyEffect(EffectType.SHIELDED, 10, shield);
+        var rng = new ScriptedRng(0, 50, 0, 0);
+
+        var hit = CombatResolver.resolve(goblin, player, bite, rng);
+
+        assertEquals(expectedDamage, hit.damage());
+        assertEquals(4 - expectedDamage, hit.absorbed());
+        assertEquals(player.maxHp() - expectedDamage, player.hp());
+        assertEquals(expectedDamage > 0, player.effects().has(EffectType.POISONED));
+        if (expectedDamage == 0) {
+            assertNull(hit.inflicted());
+        } else {
+            assertEquals(EffectType.POISONED, hit.inflicted());
+        }
+        assertEquals(0, rng.remaining());
     }
 }
