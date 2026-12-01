@@ -34,20 +34,47 @@ public final class CommandCodec {
         try {
             return switch (code) {
                 case "M" -> new MoveCommand(Direction.valueOf(arg));
-                case "W" -> new WaitCommand();
-                case "F" -> new SearchCommand();
-                case "G" -> new PickUpCommand();
-                case "S" -> "D".equals(arg) ? StairsCommand.descend() : StairsCommand.ascend();
+                case "W", "F", "G" -> decodeNoArgument(code, arg);
+                case "S" -> switch (arg) {
+                    case "D" -> StairsCommand.descend();
+                    case "U" -> StairsCommand.ascend();
+                    default -> throw new IllegalArgumentException("Expected D or U");
+                };
                 case "X" -> new CloseDoorCommand("*".equals(arg) ? null : Direction.valueOf(arg));
                 case "R" -> new DropCommand(Integer.parseInt(arg));
                 case "U" -> new UseItemCommand(Integer.parseInt(arg));
                 case "T" -> new ThrowCommand(Integer.parseInt(arg));
-                case "BUY", "SELL", "PERK", "SHOP" -> null;
+                case "BUY", "SELL" -> {
+                    Integer.parseInt(arg);
+                    yield null;
+                }
+                case "PERK" -> {
+                    Perk.valueOf(arg);
+                    yield null;
+                }
+                case "SHOP" -> {
+                    if (!"CLOSE".equals(arg)) {
+                        throw new IllegalArgumentException("Expected CLOSE");
+                    }
+                    yield null;
+                }
                 default -> throw new IllegalArgumentException("Unknown token '" + token + "'");
             };
         } catch (NullPointerException | IllegalArgumentException e) {
             throw new IllegalArgumentException("Malformed token '" + token + "'", e);
         }
+    }
+
+    private static Command decodeNoArgument(String code, String arg) {
+        if (arg != null) {
+            throw new IllegalArgumentException("Unexpected argument for " + code);
+        }
+        return switch (code) {
+            case "W" -> new WaitCommand();
+            case "F" -> new SearchCommand();
+            case "G" -> new PickUpCommand();
+            default -> throw new IllegalArgumentException("Unknown command " + code);
+        };
     }
 
     /**
